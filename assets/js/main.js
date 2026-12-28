@@ -400,60 +400,25 @@ document.addEventListener("DOMContentLoaded", () => {
   new FaqAccordion();
   new FloatingButtons();
 
-  // Initialize Swiper for Reviews
-  if (typeof Swiper !== "undefined") {
-    new Swiper(".reviews__slider", {
-      slidesPerView: 1,
-      spaceBetween: 30,
-      loop: true,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
+  const popular = document.querySelector(".popular-swiper");
+  if (popular && !popular.swiper && typeof Swiper !== "undefined") {
+    new Swiper(popular, {
+      slidesPerView: "auto",
+      spaceBetween: 12,
+      watchOverflow: true,
+      watchSlidesProgress: true,
+      navigation: {
+        nextEl: "#popular-next",
+        prevEl: "#popular-prev",
+        disabledClass: "swiper-button-disabled",
       },
       pagination: {
-        el: ".swiper-pagination",
+        el: ".popular-swiper-pagination",
         clickable: true,
       },
       breakpoints: {
-        768: {
-          slidesPerView: 2,
-        },
-        1024: {
-          slidesPerView: 3,
-        },
+        900: { spaceBetween: 16 },
       },
-    });
-
-    // Reinitialize Popular Services Swiper after inline scripts run
-    // Using requestAnimationFrame to ensure this runs AFTER inline <script> tags
-    requestAnimationFrame(() => {
-      const popularSwiperEl = document.querySelector(".popular-swiper");
-      if (popularSwiperEl && popularSwiperEl.swiper) {
-        popularSwiperEl.swiper.destroy(true, true);
-      }
-
-      if (popularSwiperEl) {
-        new Swiper(".popular-swiper", {
-          slidesPerView: "auto",
-          spaceBetween: 12,
-          watchOverflow: true,
-          watchSlidesProgress: true,
-        
-          navigation: {
-            nextEl: "#popular-next",
-            prevEl: "#popular-prev",
-            disabledClass: "swiper-button-disabled",
-          },
-          pagination: {
-            el: ".popular-swiper-pagination",
-            clickable: true,
-          },
-          breakpoints: {
-            900: { spaceBetween: 16 },
-            1200: { spaceBetween: 16 },
-          },
-        });
-      }
     });
   }
 });

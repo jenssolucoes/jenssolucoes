@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon.svg?v=19" type="image/svg+xml" />
   <link rel="icon" href="/favicon.png?v=19" type="image/png" sizes="512x512" />
   <link rel="icon" href="/favicon.ico?v=19" sizes="48x48" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- SEO Básico -->
   <title>Eletricista e Encanador em Curitiba | JENS Soluções</title>
@@ -138,6 +139,12 @@
             "dayOfWeek": "Friday",
             "opens": "00:00",
             "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "00:00",
+            "closes": "00:00"
           }
         ],
         "sameAs": [
@@ -260,21 +267,21 @@
     </script>
 
   <!-- Estilos críticos (bloqueantes) -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=19" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=20" />
 
   <!-- Estilos usados só no final da página — não bloqueiam render (item 8) -->
-  <link rel="preload" href="/assets/lib/swiper/swiper-bundle.min.css?v=19" as="style" onload="
+  <link rel="preload" href="/assets/lib/swiper/swiper-bundle.min.css?v=20" as="style" onload="
         this.onload = null;
         this.rel = 'stylesheet';
       " />
-  <link rel="preload" href="/assets/css/blog.css?v=19" as="style" onload="
+  <link rel="preload" href="/assets/css/blog.css?v=20" as="style" onload="
         this.onload = null;
         this.rel = 'stylesheet';
       " />
   <noscript>
-    <link rel="stylesheet" href="/assets/lib/swiper/swiper-bundle.min.css?v=19" />
-    <link rel="stylesheet" href="/assets/css/blog.css?v=19" />
+    <link rel="stylesheet" href="/assets/lib/swiper/swiper-bundle.min.css?v=20" />
+    <link rel="stylesheet" href="/assets/css/blog.css?v=20" />
   </noscript>
 </head>
 
@@ -299,7 +306,7 @@
   <nav class="nav-bar" id="navbar">
     <div class="container nav-bar-content">
       <a href="/" class="logo">
-        <img src="/assets/images/logotipo.svg" alt="Logo JENS Soluções" />
+        <img src="/assets/images/logotipo.svg" width="810" height="255" alt="Logo JENS Soluções" />
       </a>
 
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" id="menu-toggle">
@@ -522,7 +529,7 @@
         <!-- Imagem à esquerda -->
         <div class="about-image">
           <div class="image-placeholder">
-            <img src="/assets/images/about.webp" alt="Profissional trabalhando em obra" loading="lazy" />
+            <img src="/assets/images/about.webp" width="780" height="762" alt="Profissional trabalhando em obra" loading="lazy" />
             <div class="about-image-gradient"></div>
           </div>
           <div class="about-experience-badge">
@@ -857,7 +864,7 @@
           <div class="faq-list">
             <details class="faq-item" name="faq" open>
               <summary>
-                <span>Vocês atendem emergência 24 horas?</span>
+                <span>Qual é o horário de atendimento da JENS?</span>
                 <div class="faq-icon">
                   <svg class="icon-plus" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                     <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z" />
@@ -869,8 +876,9 @@
               </summary>
               <div class="faq-answer">
                 <p>
-                  Sim. Atendemos 24 horas de domingo a quinta e até as 18h na sexta, em
-                  Curitiba e Região Metropolitana. Em casos urgentes, chame no WhatsApp
+                  Atendemos Curitiba e Região Metropolitana 24 horas de domingo a
+                  quinta e das 0h às 18h na sexta-feira. Aos sábados, estamos
+                  fechados. Em casos urgentes, chame no WhatsApp
                   que buscamos chegar o mais rápido possível, de acordo com a sua
                   localização. Enquanto isso, se houver cheiro de queimado, faíscas ou
                   choques, desligue o disjuntor geral.
@@ -945,7 +953,7 @@
 
         <div class="faq-image-column">
           <div class="faq-image-card">
-            <img src="/assets/images/cta-image.webp" alt="Fale já com um Profissional" class="faq-main-img" />
+            <img src="/assets/images/cta-image.webp" width="493" height="740" alt="Fale já com um Profissional" class="faq-main-img" />
             <div class="faq-image-gradient"></div>
 
             <div class="faq-overlay-text">
@@ -1074,7 +1082,7 @@
                 </svg>
                 Elétrica
               </span>
-              <img src="/assets/images/chuveiro-eletrico.webp"
+              <img src="/assets/images/chuveiro-eletrico.webp" width="600" height="399"
                 alt="Disjuntor desarmado no quadro elétrico ao lado de um chuveiro elétrico" loading="lazy" />
             </div>
             <div class="blog-card-body">
@@ -1131,7 +1139,7 @@
                 </svg>
                 Elétrica
               </span>
-              <img src="/assets/images/post-1.webp" alt="Dicas de Elétrica" loading="lazy" />
+              <img src="/assets/images/post-1.webp" width="400" height="266" alt="Dicas de Elétrica" loading="lazy" />
             </div>
             <div class="blog-card-body">
               <div class="blog-card-meta">
@@ -1253,7 +1261,7 @@
   <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-col">
-        <img class="footer-logo" src="/assets/images/logotipo.svg" alt="Logo JENS Soluções" />
+        <img class="footer-logo" src="/assets/images/logotipo.svg" width="810" height="255" alt="Logo JENS Soluções" />
         <p>
           Especialistas em reformas, elétrica, hidráulica e manutenção geral
           em Curitiba e Região Metropolitana.
@@ -1327,6 +1335,17 @@
           </svg>
           <span>Rua Sebastião Marcos Luiz, 2060 – Curitiba, PR</span>
         </a>
+
+        <div class="footer-contact-item footer-hours">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+            <!-- Icon from Meteor Icons by zkreations - https://github.com/zkreations/icons/blob/main/LICENSE -->
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </g>
+          </svg>
+          <span>Domingo a quinta · 24h<br />Sexta · 0h às 18h<br />Sábado · Fechado</span>
+        </div>
       </div>
     </div>
 
@@ -1346,9 +1365,9 @@
       }
     });
   </script>
-  <script src="assets/lib/swiper/swiper-bundle.min.js?v=19"></script>
-  <script src="assets/js/main.js?v=19"></script>
-  <script src="assets/js/home.js?v=19"></script>
+  <script src="/assets/lib/swiper/swiper-bundle.min.js?v=20"></script>
+  <script src="/assets/js/main.js?v=20"></script>
+  <script src="/assets/js/home.js?v=20"></script>
 </body>
 
 </html>

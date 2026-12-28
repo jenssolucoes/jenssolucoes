@@ -714,7 +714,7 @@ img {
 }
 
 /* ---- Coluna Contato: itens com ícone ---- */
-a.footer-contact-item {
+.footer-col .footer-contact-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -723,15 +723,25 @@ a.footer-contact-item {
   font-size: 15px;
 }
 
-a.footer-contact-item svg {
+.footer-contact-item svg {
   flex-shrink: 0;
   color: var(--primary);
   margin-top: 2px;
 }
 
-a.footer-contact-item span {
+.footer-contact-item span {
   line-height: 1.4;
   word-break: normal;
+}
+
+.footer-hours svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-hours span {
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 a.footer-contact-item:hover {
