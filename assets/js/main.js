@@ -7,115 +7,85 @@
 class Header {
   constructor() {
     this.navbar = document.querySelector(".nav-bar");
-    this.toggle = document.querySelector(".menu-toggle");
-    this.navLinks = document.querySelector(".nav-links");
-    this.lastScroll = 0;
-
-    this.init();
-  }
-
-  init() {
-    this.bindEvents();
-    this.handleScroll();
-  }
-
-  bindEvents() {
-    window.addEventListener("scroll", () => this.handleScroll(), { passive: true });
-    window.addEventListener("resize", () => this.handleResize(), { passive: true });
-
-    if (this.toggle && this.navLinks) {
-      this.toggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        this.toggleMenu();
-      });
-
-      // Fecha o menu ao clicar em um link (mobile)
-      this.navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => this.closeMenu());
-      });
-
-      // Fecha o menu ao clicar fora do header/menu
-      document.addEventListener("click", (e) => {
-        if (!this.navLinks.classList.contains("active")) return;
-        const clickedInsideNav = this.navbar.contains(e.target);
-        if (!clickedInsideNav) this.closeMenu();
-      });
-
-      // Fecha o menu ao rolar a página
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (this.navLinks.classList.contains("active")) this.closeMenu();
-        },
-        { passive: true }
-      );
-
-      // Fecha o menu ao pressionar ESC
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && this.navLinks.classList.contains("active")) {
-          this.closeMenu();
-        }
-      });
-    }
-  }
-
-  toggleMenu() {
-    if (this.navLinks.classList.contains("active")) {
-      this.closeMenu();
-      return;
-    }
-    this.openMenu();
-  }
-
-  openMenu() {
-    clearTimeout(this._closeBgTimer);
-    clearTimeout(this._openMenuTimer);
-
-    // 1. First make the header blue (0.15s CSS transition)
-    if (this.navbar) this.navbar.classList.add("menu-open");
-    this.toggle.classList.add("active");
-    this.toggle.setAttribute("aria-expanded", "true");
-    this.toggle.setAttribute("aria-label", "Fechar menu");
-
-    // 2. After bg transition, slide the menu down
-    this._openMenuTimer = setTimeout(() => {
-      this.navLinks.classList.add("active");
-    }, 50);
-  }
-
-  closeMenu() {
-    clearTimeout(this._closeBgTimer);
-    clearTimeout(this._openMenuTimer);
-
-    // 1. First slide the menu up
-    this.navLinks.classList.remove("active");
-    this.toggle.classList.remove("active");
-    this.toggle.setAttribute("aria-expanded", "false");
-    this.toggle.setAttribute("aria-label", "Abrir menu");
-
-    // 2. After menu closes (500ms), fade the bg to transparent
-    this._closeBgTimer = setTimeout(() => {
-      if (this.navbar) this.navbar.classList.remove("menu-open");
-    }, 500);
-  }
-
-  handleScroll() {
     if (!this.navbar) return;
-    const scrollY = window.scrollY;
 
-    if (scrollY > 50) {
-      this.navbar.classList.add("scrolled");
-    } else {
-      this.navbar.classList.remove("scrolled");
-    }
+    this.toggle = this.navbar.querySelector(".menu-toggle");
+    this.navLinks = this.navbar.querySelector(".nav-links");
+    this.menuItems = this.navLinks.querySelectorAll(".nav-menu-items > a, .nav-mobile-extras");
+    this.menuCycle = 0;
+    this.desktop = window.matchMedia("(min-width: 992px)");
+    this.background = document.querySelectorAll(
+      ".nav-bar .logo, main, .site-footer, .floating-btn-container"
+    );
 
-    this.lastScroll = scrollY;
+    const updateBar = () => this.navbar.classList.toggle("scrolled", window.scrollY > 50);
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+
+    this.toggle.addEventListener("click", () => this.setOpen(!this.isOpen));
+    this.navbar.addEventListener("click", (event) => {
+      // O fundo escurecido é o pseudoelemento da barra.
+      if (this.isOpen && (event.target === this.navbar || event.target.closest("a"))) {
+        this.setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!this.isOpen) return;
+      if (event.key === "Escape") {
+        this.setOpen(false);
+      } else if (event.key === "Tab") {
+        const lastLink = this.navLinks.querySelector(".nav-mobile-extras a");
+        if (event.shiftKey && document.activeElement === this.toggle) {
+          event.preventDefault();
+          lastLink.focus();
+        } else if (!event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault();
+          this.toggle.focus();
+        }
+      }
+    });
+
+    this.desktop.addEventListener("change", () => {
+      this.setOpen(false);
+      // A troca de layout não deve animar o menu fechado.
+      this.navLinks.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    });
+    this.setOpen(false);
   }
 
-  handleResize() {
-    // Close mobile menu on resize to desktop
-    if (window.innerWidth >= 992 && this.navLinks) {
-      this.closeMenu();
+  waitForEntrance(element) {
+    const transitions = element.getAnimations().filter(({ transitionProperty }) =>
+      transitionProperty === "transform" || transitionProperty === "opacity"
+    );
+    return Promise.allSettled(transitions.map((transition) => transition.finished));
+  }
+
+  async setOpen(open) {
+    const cycle = ++this.menuCycle;
+    const wasOpen = this.isOpen;
+    this.isOpen = open;
+    this.menuItems.forEach((item) => item.classList.remove("menu-item-visible"));
+    document.documentElement.classList.toggle("menu-open", open);
+    this.toggle.setAttribute("aria-expanded", String(open));
+    this.toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    this.navLinks.inert = !open && !this.desktop.matches;
+    this.background.forEach((item) => { item.inert = open; });
+
+    if (open) this.navLinks.scrollTop = 0;
+    if ((open || wasOpen) && !this.desktop.matches) {
+      this.toggle.focus({ preventScroll: true });
+    }
+
+    if (!open) return;
+
+    // Cada etapa aguarda a anterior. Fechar ou reabrir cancela a cascata.
+    let previous = this.navLinks;
+    for (const item of this.menuItems) {
+      await this.waitForEntrance(previous);
+      if (cycle !== this.menuCycle) return;
+      item.classList.add("menu-item-visible");
+      previous = item;
     }
   }
 }
